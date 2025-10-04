@@ -1,16 +1,23 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { DSATopic } from "@/data/dsaTopics";
 import * as Icons from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
+interface Topic {
+  id: string;
+  title: string;
+  description: string | null;
+  category: string;
+  icon: string;
+}
+
 interface TopicCardProps {
-  topic: DSATopic;
+  topic: Topic;
 }
 
 export const TopicCard = ({ topic }: TopicCardProps) => {
   const navigate = useNavigate();
-  const IconComponent = Icons[topic.icon as keyof typeof Icons] as React.ElementType;
+  const IconComponent = Icons[topic.icon as keyof typeof Icons] as React.ElementType || Icons.Code;
 
   return (
     <Card
@@ -27,11 +34,6 @@ export const TopicCard = ({ topic }: TopicCardProps) => {
         <CardTitle className="text-xl">{topic.title}</CardTitle>
         <CardDescription className="text-base">{topic.description}</CardDescription>
       </CardHeader>
-      <CardContent>
-        <div className="text-sm text-muted-foreground">
-          {topic.problems.length} Problems
-        </div>
-      </CardContent>
     </Card>
   );
 };
