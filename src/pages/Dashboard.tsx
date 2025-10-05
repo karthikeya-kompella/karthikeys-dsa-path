@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Navbar } from "@/components/Navbar";
 import { AddTopicDialog } from "@/components/AddTopicDialog";
+import { SeedTopicsDialog } from "@/components/SeedTopicsDialog";
 import { TopicCard } from "@/components/TopicCard";
 import { Loader2 } from "lucide-react";
 
@@ -100,12 +101,15 @@ const Dashboard = () => {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
             <AddTopicDialog onSuccess={fetchTopics} />
-            <div className="flex gap-2 text-sm text-muted-foreground items-center">
-              <span className="font-mono">Start with:</span>
-              <span className="px-3 py-1 bg-card border border-border rounded-md">Arrays</span>
-              <span className="px-3 py-1 bg-card border border-border rounded-md">Trees</span>
-              <span className="px-3 py-1 bg-card border border-border rounded-md">Graphs</span>
-            </div>
+            <SeedTopicsDialog onSuccess={fetchTopics} />
+          </div>
+          <div className="flex gap-2 text-sm text-muted-foreground items-center justify-center flex-wrap">
+            <span className="font-mono">Quick start:</span>
+            <span className="px-3 py-1 bg-card border border-border rounded-md">Arrays</span>
+            <span className="px-3 py-1 bg-card border border-border rounded-md">Linked Lists</span>
+            <span className="px-3 py-1 bg-card border border-border rounded-md">Trees</span>
+            <span className="px-3 py-1 bg-card border border-border rounded-md">Graphs</span>
+            <span className="px-3 py-1 bg-card border border-border rounded-md">DP</span>
           </div>
           
           <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto mt-12">
