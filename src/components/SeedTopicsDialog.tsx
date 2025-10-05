@@ -50,7 +50,14 @@ export const SeedTopicsDialog = ({ onSuccess }: { onSuccess: () => void }) => {
   };
 
   const handleImport = async () => {
-    if (!user || selectedTopics.length === 0) return;
+    if (!user || selectedTopics.length === 0) {
+      toast({
+        title: "No topics selected",
+        description: "Please select at least one topic to import.",
+        variant: "destructive",
+      });
+      return;
+    }
 
     setLoading(true);
     try {
@@ -58,14 +65,25 @@ export const SeedTopicsDialog = ({ onSuccess }: { onSuccess: () => void }) => {
         selectedTopics.includes(t.title)
       );
 
-      const { error } = await supabase.from("topics").insert(
+      console.log('Importing topics:', topicsToImport.length);
+
+      const { data, error } = await supabase.from("topics").insert(
         topicsToImport.map((topic) => ({
           user_id: user.id,
-          ...topic,
+          title: topic.title,
+          description: topic.description,
+          category: topic.category,
+          icon: topic.icon,
+          theory: topic.theory,
         }))
-      );
+      ).select();
 
-      if (error) throw error;
+      if (error) {
+        console.error('Import error:', error);
+        throw error;
+      }
+
+      console.log('Successfully imported:', data?.length);
 
       toast({
         title: "Topics imported!",
@@ -76,9 +94,10 @@ export const SeedTopicsDialog = ({ onSuccess }: { onSuccess: () => void }) => {
       setOpen(false);
       onSuccess();
     } catch (error: any) {
+      console.error('Error importing topics:', error);
       toast({
         title: "Error importing topics",
-        description: error.message,
+        description: error.message || "Please try again",
         variant: "destructive",
       });
     } finally {
