@@ -26,8 +26,10 @@ export const Navbar = () => {
             <Code2 className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h1 className="text-xl font-bold">DSA Workspace</h1>
-            <p className="text-xs text-muted-foreground">by Karthikey</p>
+            <h1 className="text-xl font-bold bg-gradient-to-r from-primary via-purple-400 to-pink-400 bg-clip-text text-transparent">
+              DSA Workspace
+            </h1>
+            <p className="text-xs text-muted-foreground">by Karthikeya</p>
           </div>
         </div>
 

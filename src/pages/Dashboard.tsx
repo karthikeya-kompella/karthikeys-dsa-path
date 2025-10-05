@@ -69,16 +69,61 @@ const Dashboard = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       
-      <section className="relative py-20 overflow-hidden">
+      <section className="relative py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-mesh opacity-30"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-purple-500/5 to-transparent"></div>
+        
+        {/* Floating code symbols */}
+        <div className="absolute top-20 left-10 text-6xl opacity-10 animate-pulse">{"{ }"}</div>
+        <div className="absolute top-40 right-20 text-5xl opacity-10 animate-pulse delay-300">{"< />"}</div>
+        <div className="absolute bottom-20 left-1/4 text-4xl opacity-10 animate-pulse delay-700">{"[ ]"}</div>
+        
         <div className="container mx-auto px-4 relative z-10 text-center">
+          <div className="inline-block mb-4 px-4 py-2 bg-primary/10 rounded-full border border-primary/20">
+            <span className="text-sm font-mono text-primary">// Your Personal Code Journal</span>
+          </div>
+          
           <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
-            Welcome Back!
+            Welcome to{" "}
+            <span className="bg-gradient-to-r from-primary via-purple-400 to-pink-400 bg-clip-text text-transparent">
+              Karthikeya's
+            </span>
+            <br />
+            <span className="text-4xl md:text-6xl">DSA Workspace</span>
           </h1>
-          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Your personal DSA learning workspace
+          
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
+            Master Data Structures & Algorithms with your personalized learning hub.
+            <br />
+            <span className="text-sm opacity-75">Track problems, save solutions, ace interviews.</span>
           </p>
-          <AddTopicDialog onSuccess={fetchTopics} />
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
+            <AddTopicDialog onSuccess={fetchTopics} />
+            <div className="flex gap-2 text-sm text-muted-foreground items-center">
+              <span className="font-mono">Start with:</span>
+              <span className="px-3 py-1 bg-card border border-border rounded-md">Arrays</span>
+              <span className="px-3 py-1 bg-card border border-border rounded-md">Trees</span>
+              <span className="px-3 py-1 bg-card border border-border rounded-md">Graphs</span>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto mt-12">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary mb-2">{topics.length}</div>
+              <div className="text-sm text-muted-foreground">Topics</div>
+            </div>
+            <div className="text-center border-x border-border">
+              <div className="text-3xl font-bold text-purple-400 mb-2">
+                {topics.reduce((acc, topic) => acc + (topic.theory ? 1 : 0), 0)}
+              </div>
+              <div className="text-sm text-muted-foreground">Notes</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-pink-400 mb-2">0</div>
+              <div className="text-sm text-muted-foreground">Problems</div>
+            </div>
+          </div>
         </div>
       </section>
 
