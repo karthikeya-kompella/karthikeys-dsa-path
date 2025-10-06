@@ -57,4 +57,91 @@ All colors MUST be HSL.
   body {
     @apply bg-background text-foreground;
   }
+
+  /* Rich Text Editor Styles */
+  .ProseMirror {
+    @apply focus:outline-none;
+  }
+
+  .ProseMirror h1 {
+    @apply text-4xl font-bold mb-4 mt-6 text-foreground;
+  }
+
+  .ProseMirror h2 {
+    @apply text-3xl font-bold mb-3 mt-5 text-foreground;
+  }
+
+  .ProseMirror h3 {
+    @apply text-2xl font-bold mb-2 mt-4 text-foreground;
+  }
+
+  .ProseMirror p {
+    @apply mb-3 text-foreground/90 leading-relaxed;
+  }
+
+  .ProseMirror ul,
+  .ProseMirror ol {
+    @apply pl-6 mb-3 space-y-2;
+  }
+
+  .ProseMirror ul {
+    @apply list-disc;
+  }
+
+  .ProseMirror ol {
+    @apply list-decimal;
+  }
+
+  .ProseMirror li {
+    @apply text-foreground/90;
+  }
+
+  .ProseMirror code {
+    @apply bg-muted px-2 py-1 rounded text-sm font-mono text-accent;
+  }
+
+  .ProseMirror pre {
+    @apply bg-muted p-4 rounded-lg mb-4 overflow-x-auto;
+  }
+
+  .ProseMirror pre code {
+    @apply bg-transparent p-0 text-foreground;
+  }
+
+  .ProseMirror blockquote {
+    @apply border-l-4 border-primary pl-4 italic text-muted-foreground mb-4;
+  }
+
+  .ProseMirror img {
+    @apply max-w-full h-auto rounded-lg my-4;
+  }
+
+  .ProseMirror a {
+    @apply text-primary underline hover:text-primary/80 transition-colors;
+  }
+
+  .ProseMirror table {
+    @apply border-collapse w-full mb-4;
+  }
+
+  .ProseMirror th,
+  .ProseMirror td {
+    @apply border border-border px-4 py-2;
+  }
+
+  .ProseMirror th {
+    @apply bg-muted font-bold;
+  }
+
+  .ProseMirror hr {
+    @apply border-border my-6;
+  }
+
+  .ProseMirror strong {
+    @apply font-bold text-foreground;
+  }
+
+  .ProseMirror em {
+    @apply italic;
+  }
 }

@@ -6,11 +6,10 @@ import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, ExternalLink, Loader2, Edit, Trash2 } from "lucide-react";
+import { ArrowLeft, ExternalLink, Loader2, Edit, Trash2, Save } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AddProblemDialog } from "@/components/AddProblemDialog";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { RichTextEditor } from "@/components/RichTextEditor";
 import { useToast } from "@/hooks/use-toast";
 
 interface Problem {
@@ -37,6 +36,8 @@ const NewTopicDetail = () => {
   const [topic, setTopic] = useState<Topic | null>(null);
   const [problems, setProblems] = useState<Problem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isEditingNotes, setIsEditingNotes] = useState(false);
+  const [notesContent, setNotesContent] = useState("");
 
   const fetchTopicAndProblems = async () => {
     if (!user || !topicId) return;
@@ -52,6 +53,7 @@ const NewTopicDetail = () => {
 
       if (topicError) throw topicError;
       setTopic(topicData);
+      setNotesContent(topicData.theory || '');
 
       const { data: problemsData, error: problemsError } = await supabase
         .from("problems")
@@ -99,6 +101,34 @@ const NewTopicDetail = () => {
     } catch (error: any) {
       toast({
         title: "Error deleting problem",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleSaveNotes = async () => {
+    if (!topicId || !user) return;
+
+    try {
+      const { error } = await supabase
+        .from("topics")
+        .update({ theory: notesContent })
+        .eq("id", topicId)
+        .eq("user_id", user.id);
+
+      if (error) throw error;
+
+      setTopic((prev) => prev ? { ...prev, theory: notesContent } : null);
+      setIsEditingNotes(false);
+
+      toast({
+        title: "Notes saved",
+        description: "Your notes have been updated successfully.",
+      });
+    } catch (error: any) {
+      toast({
+        title: "Error saving notes",
         description: error.message,
         variant: "destructive",
       });
@@ -158,16 +188,57 @@ const NewTopicDetail = () => {
           <TabsContent value="theory" className="animate-fade-in">
             <Card className="shadow-card">
               <CardHeader>
-                <CardTitle className="text-2xl">Understanding {topic.title}</CardTitle>
-                <CardDescription>Your personal notes and theory</CardDescription>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <CardTitle className="text-2xl">Understanding {topic.title}</CardTitle>
+                    <CardDescription>Your personal notes and theory</CardDescription>
+                  </div>
+                  <div className="flex gap-2">
+                    {isEditingNotes ? (
+                      <>
+                        <Button onClick={handleSaveNotes} size="sm">
+                          <Save className="h-4 w-4 mr-2" />
+                          Save
+                        </Button>
+                        <Button
+                          variant="outline"
+                          onClick={() => {
+                            setIsEditingNotes(false);
+                            setNotesContent(topic.theory || '');
+                          }}
+                          size="sm"
+                        >
+                          Cancel
+                        </Button>
+                      </>
+                    ) : (
+                      <Button onClick={() => setIsEditingNotes(true)} size="sm" variant="outline">
+                        <Edit className="h-4 w-4 mr-2" />
+                        Edit Notes
+                      </Button>
+                    )}
+                  </div>
+                </div>
               </CardHeader>
-              <CardContent className="prose prose-invert max-w-none">
-                {topic.theory ? (
-                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                    {topic.theory}
-                  </ReactMarkdown>
+              <CardContent>
+                {isEditingNotes ? (
+                  <RichTextEditor
+                    content={notesContent}
+                    onChange={setNotesContent}
+                    editable={true}
+                  />
                 ) : (
-                  <p className="text-muted-foreground">No theory notes yet. Edit this topic to add notes.</p>
+                  <div className="prose prose-invert max-w-none">
+                    {topic.theory ? (
+                      <RichTextEditor
+                        content={topic.theory}
+                        onChange={() => {}}
+                        editable={false}
+                      />
+                    ) : (
+                      <p className="text-muted-foreground">No theory notes yet. Click "Edit Notes" to add your notes.</p>
+                    )}
+                  </div>
                 )}
               </CardContent>
             </Card>
