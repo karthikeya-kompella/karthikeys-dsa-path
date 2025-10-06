@@ -1,6 +1,6 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
-import { Code2, LogOut, User } from "lucide-react";
+import { Code2, LogOut, User, Trophy } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import {
   DropdownMenu,
@@ -33,8 +33,22 @@ export const Navbar = () => {
           </div>
         </div>
 
-        {user && (
-          <DropdownMenu>
+        <div className="flex items-center gap-4">
+          {user && (
+            <>
+              <Button 
+                variant="ghost" 
+                onClick={() => navigate("/leetcode")}
+                className="hidden md:flex items-center gap-2"
+              >
+                <Trophy className="h-4 w-4" />
+                LeetCode
+              </Button>
+            </>
+          )}
+          
+          {user && (
+            <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon" className="rounded-full">
                 <User className="h-5 w-5" />
@@ -49,7 +63,8 @@ export const Navbar = () => {
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-        )}
+          )}
+        </div>
       </div>
     </nav>
   );

@@ -9,6 +9,7 @@ import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 import TopicDetail from "./pages/TopicDetail";
 import ProblemDetail from "./pages/ProblemDetail";
+import LeetCodeProblems from "./pages/LeetCodeProblems";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ const App = () => (
             <Route path="/auth" element={<Auth />} />
             <Route path="/topic/:topicId" element={<TopicDetail />} />
             <Route path="/problem/:topicId/:problemId" element={<ProblemDetail />} />
+            <Route path="/leetcode" element={<LeetCodeProblems />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
