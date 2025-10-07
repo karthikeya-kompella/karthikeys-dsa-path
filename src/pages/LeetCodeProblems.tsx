@@ -16,16 +16,29 @@ interface LeetCodeProblem {
   title: string;
   difficulty: string;
   leetcode_url: string;
-  tags: string[];
-  companies: string[];
-  acceptance_rate: number;
+  tags: string[] | null;
+  companies: string[] | null;
+  acceptance_rate: number | null;
+  slug: string;
+  description: string | null;
+  is_premium: boolean | null;
+  created_at: string;
+  updated_at: string;
 }
 
 interface UserProgress {
   id: string;
+  user_id: string;
   problem_id: string;
   status: string;
   solved_at: string | null;
+  notes: string | null;
+  solution_code: string | null;
+  language: string | null;
+  time_complexity: string | null;
+  space_complexity: string | null;
+  created_at: string;
+  updated_at: string;
 }
 
 const LeetCodeProblems = () => {
@@ -48,20 +61,20 @@ const LeetCodeProblems = () => {
     setLoading(true);
     try {
       const { data: problemsData, error: problemsError } = await supabase
-        .from("leetcode_problems")
+        .from("leetcode_problems" as any)
         .select("*")
         .order("problem_number", { ascending: true });
 
       if (problemsError) throw problemsError;
-      setProblems(problemsData || []);
+      setProblems((problemsData as any) || []);
 
       const { data: progressData, error: progressError } = await supabase
-        .from("user_leetcode_progress")
+        .from("user_leetcode_progress" as any)
         .select("*")
         .eq("user_id", user.id);
 
       if (progressError) throw progressError;
-      setUserProgress(progressData || []);
+      setUserProgress((progressData as any) || []);
     } catch (error: any) {
       toast({
         title: "Error loading problems",
@@ -81,7 +94,7 @@ const LeetCodeProblems = () => {
 
       if (existingProgress) {
         const { error } = await supabase
-          .from("user_leetcode_progress")
+          .from("user_leetcode_progress" as any)
           .update({ 
             status,
             solved_at: status === "solved" ? new Date().toISOString() : null
@@ -91,7 +104,7 @@ const LeetCodeProblems = () => {
         if (error) throw error;
       } else {
         const { error } = await supabase
-          .from("user_leetcode_progress")
+          .from("user_leetcode_progress" as any)
           .insert({
             user_id: user.id,
             problem_id: problemId,

@@ -22,7 +22,7 @@ export const SeedLeetCodeDialog = () => {
     setLoading(true);
     try {
       const { error } = await supabase
-        .from("leetcode_problems")
+        .from("leetcode_problems" as any)
         .insert(leetcodeSeedProblems);
 
       if (error) throw error;
