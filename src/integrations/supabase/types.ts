@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      leetcode_problems: {
+        Row: {
+          acceptance_rate: number | null
+          companies: string[] | null
+          created_at: string
+          description: string | null
+          difficulty: string
+          id: string
+          is_premium: boolean | null
+          leetcode_url: string
+          problem_number: number
+          slug: string
+          tags: string[] | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          acceptance_rate?: number | null
+          companies?: string[] | null
+          created_at?: string
+          description?: string | null
+          difficulty: string
+          id?: string
+          is_premium?: boolean | null
+          leetcode_url: string
+          problem_number: number
+          slug: string
+          tags?: string[] | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          acceptance_rate?: number | null
+          companies?: string[] | null
+          created_at?: string
+          description?: string | null
+          difficulty?: string
+          id?: string
+          is_premium?: boolean | null
+          leetcode_url?: string
+          problem_number?: number
+          slug?: string
+          tags?: string[] | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       problems: {
         Row: {
           created_at: string
@@ -156,6 +204,134 @@ export type Database = {
           icon?: string
           id?: string
           theory?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_custom_problems: {
+        Row: {
+          code: string | null
+          created_at: string
+          difficulty: string
+          id: string
+          language: string | null
+          leetcode_url: string
+          notes: string | null
+          solved_at: string | null
+          status: string | null
+          tags: string[] | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          code?: string | null
+          created_at?: string
+          difficulty: string
+          id?: string
+          language?: string | null
+          leetcode_url: string
+          notes?: string | null
+          solved_at?: string | null
+          status?: string | null
+          tags?: string[] | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          code?: string | null
+          created_at?: string
+          difficulty?: string
+          id?: string
+          language?: string | null
+          leetcode_url?: string
+          notes?: string | null
+          solved_at?: string | null
+          status?: string | null
+          tags?: string[] | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_leetcode_progress: {
+        Row: {
+          created_at: string
+          id: string
+          language: string | null
+          notes: string | null
+          problem_id: string
+          solution_code: string | null
+          solved_at: string | null
+          space_complexity: string | null
+          status: string
+          time_complexity: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          language?: string | null
+          notes?: string | null
+          problem_id: string
+          solution_code?: string | null
+          solved_at?: string | null
+          space_complexity?: string | null
+          status: string
+          time_complexity?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          language?: string | null
+          notes?: string | null
+          problem_id?: string
+          solution_code?: string | null
+          solved_at?: string | null
+          space_complexity?: string | null
+          status?: string
+          time_complexity?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_leetcode_progress_problem_id_fkey"
+            columns: ["problem_id"]
+            isOneToOne: false
+            referencedRelation: "leetcode_problems"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_notes: {
+        Row: {
+          content: string | null
+          created_at: string
+          id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          content?: string | null
+          created_at?: string
+          id?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          content?: string | null
+          created_at?: string
+          id?: string
           title?: string
           updated_at?: string
           user_id?: string

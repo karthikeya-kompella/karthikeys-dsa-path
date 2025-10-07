@@ -7,19 +7,21 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { ExternalLink, Loader2, CheckCircle, Circle, Clock } from "lucide-react";
+import { ExternalLink, Loader2, CheckCircle, Circle, Clock, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AddCustomProblemDialog } from "@/components/AddCustomProblemDialog";
 
 interface LeetCodeProblem {
   id: string;
-  problem_number: number;
+  problem_number?: number;
   title: string;
   difficulty: string;
   leetcode_url: string;
-  tags: string[];
-  companies: string[];
-  acceptance_rate: number;
+  tags?: string[];
+  companies?: string[];
+  acceptance_rate?: number;
+  is_custom?: boolean;
 }
 
 interface UserProgress {
@@ -49,13 +51,27 @@ const LeetCodeProblems = () => {
 
     setLoading(true);
     try {
+      // Fetch seeded problems
       const { data: problemsData, error: problemsError } = await supabase
         .from("leetcode_problems" as any)
         .select("*")
         .order("problem_number", { ascending: true });
 
       if (problemsError) throw problemsError;
-      setProblems(problemsData as any || []);
+
+      // Fetch custom problems
+      const { data: customProblemsData, error: customProblemsError } = await supabase
+        .from("user_custom_problems" as any)
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+
+      if (customProblemsError) throw customProblemsError;
+
+      // Combine both problem types
+      const seededProblems = (problemsData as any || []).map((p: any) => ({ ...p, is_custom: false }));
+      const customProblems = (customProblemsData as any || []).map((p: any) => ({ ...p, is_custom: true }));
+      setProblems([...customProblems, ...seededProblems]);
 
       const { data: progressData, error: progressError } = await supabase
         .from("user_leetcode_progress" as any)
@@ -75,33 +91,78 @@ const LeetCodeProblems = () => {
     }
   };
 
-  const updateProblemStatus = async (problemId: string, status: string) => {
+  const handleDeleteCustomProblem = async (problemId: string) => {
+    if (!user) return;
+
+    if (!window.confirm("Are you sure you want to delete this problem?")) {
+      return;
+    }
+
+    try {
+      const { error } = await supabase
+        .from("user_custom_problems" as any)
+        .delete()
+        .eq("id", problemId)
+        .eq("user_id", user.id);
+
+      if (error) throw error;
+
+      toast({
+        title: "Problem deleted",
+        description: "Your custom problem has been removed.",
+      });
+
+      fetchProblemsAndProgress();
+    } catch (error: any) {
+      toast({
+        title: "Error deleting problem",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  };
+
+  const updateProblemStatus = async (problemId: string, status: string, isCustom: boolean) => {
     if (!user) return;
 
     try {
-      const existingProgress = userProgress.find(p => p.problem_id === problemId);
-
-      if (existingProgress) {
+      if (isCustom) {
+        // For custom problems, update the status directly in user_custom_problems
         const { error } = await supabase
-          .from("user_leetcode_progress" as any)
+          .from("user_custom_problems" as any)
           .update({ 
             status,
             solved_at: status === "solved" ? new Date().toISOString() : null
           })
-          .eq("id", existingProgress.id);
+          .eq("id", problemId);
 
         if (error) throw error;
       } else {
-        const { error } = await supabase
-          .from("user_leetcode_progress" as any)
-          .insert({
-            user_id: user.id,
-            problem_id: problemId,
-            status,
-            solved_at: status === "solved" ? new Date().toISOString() : null
-          });
+        // For seeded problems, use the progress table
+        const existingProgress = userProgress.find(p => p.problem_id === problemId);
 
-        if (error) throw error;
+        if (existingProgress) {
+          const { error } = await supabase
+            .from("user_leetcode_progress" as any)
+            .update({ 
+              status,
+              solved_at: status === "solved" ? new Date().toISOString() : null
+            })
+            .eq("id", existingProgress.id);
+
+          if (error) throw error;
+        } else {
+          const { error } = await supabase
+            .from("user_leetcode_progress" as any)
+            .insert({
+              user_id: user.id,
+              problem_id: problemId,
+              status,
+              solved_at: status === "solved" ? new Date().toISOString() : null
+            });
+
+          if (error) throw error;
+        }
       }
 
       await fetchProblemsAndProgress();
@@ -119,8 +180,11 @@ const LeetCodeProblems = () => {
     }
   };
 
-  const getProblemStatus = (problemId: string) => {
-    const progress = userProgress.find(p => p.problem_id === problemId);
+  const getProblemStatus = (problem: LeetCodeProblem) => {
+    if (problem.is_custom) {
+      return (problem as any).status || "not_started";
+    }
+    const progress = userProgress.find(p => p.problem_id === problem.id);
     return progress?.status || "not_started";
   };
 
@@ -188,6 +252,10 @@ const LeetCodeProblems = () => {
       </div>
 
       <div className="container mx-auto px-4 py-12">
+        <div className="flex justify-end mb-6">
+          <AddCustomProblemDialog onSuccess={fetchProblemsAndProgress} />
+        </div>
+
         <Tabs defaultValue="all" className="w-full" onValueChange={setFilterDifficulty}>
           <TabsList className="grid w-full max-w-md grid-cols-4 mb-8">
             <TabsTrigger value="all">All</TabsTrigger>
@@ -204,21 +272,28 @@ const LeetCodeProblems = () => {
             ) : (
               <div className="space-y-4">
                 {filteredProblems.map((problem) => {
-                  const status = getProblemStatus(problem.id);
+                  const status = getProblemStatus(problem);
                   return (
                     <Card
                       key={problem.id}
                       className="shadow-card hover:shadow-card-hover transition-all duration-300 cursor-pointer"
-                      onClick={() => navigate(`/leetcode/${problem.id}`)}
+                      onClick={() => navigate(problem.is_custom ? `/leetcode/custom/${problem.id}` : `/leetcode/${problem.id}`)}
                     >
                       <CardHeader>
                         <div className="flex items-start justify-between">
                           <div className="flex-1">
                             <div className="flex items-center gap-3 mb-2">
                               {getStatusIcon(status)}
-                              <span className="text-sm font-semibold text-muted-foreground">
-                                #{problem.problem_number}
-                              </span>
+                              {problem.problem_number && (
+                                <span className="text-sm font-semibold text-muted-foreground">
+                                  #{problem.problem_number}
+                                </span>
+                              )}
+                              {problem.is_custom && (
+                                <Badge variant="secondary" className="text-xs">
+                                  Custom
+                                </Badge>
+                              )}
                               <Badge className={getDifficultyColor(problem.difficulty)}>
                                 {problem.difficulty}
                               </Badge>
@@ -256,20 +331,39 @@ const LeetCodeProblems = () => {
                             >
                               <ExternalLink className="h-5 w-5" />
                             </Button>
+                            {problem.is_custom && (
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleDeleteCustomProblem(problem.id);
+                                }}
+                                className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                              >
+                                <Trash2 className="h-5 w-5" />
+                              </Button>
+                            )}
                           </div>
                         </div>
                         <div className="flex gap-2 mt-4">
                           <Button
                             size="sm"
                             variant={status === "solved" ? "default" : "outline"}
-                            onClick={() => updateProblemStatus(problem.id, "solved")}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              updateProblemStatus(problem.id, "solved", !!problem.is_custom);
+                            }}
                           >
                             Solved
                           </Button>
                           <Button
                             size="sm"
                             variant={status === "attempted" ? "default" : "outline"}
-                            onClick={() => updateProblemStatus(problem.id, "attempted")}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              updateProblemStatus(problem.id, "attempted", !!problem.is_custom);
+                            }}
                           >
                             Attempted
                           </Button>
@@ -277,7 +371,10 @@ const LeetCodeProblems = () => {
                             <Button
                               size="sm"
                               variant="ghost"
-                              onClick={() => updateProblemStatus(problem.id, "not_started")}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                updateProblemStatus(problem.id, "not_started", !!problem.is_custom);
+                              }}
                             >
                               Reset
                             </Button>

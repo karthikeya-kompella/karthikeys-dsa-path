@@ -2,7 +2,7 @@ import Editor from "@monaco-editor/react";
 
 interface CodeEditorProps {
   value: string;
-  onChange: (value: string | undefined) => void;
+  onChange?: (value: string | undefined) => void;
   language?: string;
   height?: string;
 }
@@ -25,6 +25,7 @@ export const CodeEditor = ({ value, onChange, language = "javascript", height = 
           scrollBeyondLastLine: false,
           automaticLayout: true,
           padding: { top: 16, bottom: 16 },
+          readOnly: !onChange,
         }}
       />
     </div>
