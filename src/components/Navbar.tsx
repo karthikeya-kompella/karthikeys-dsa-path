@@ -44,6 +44,14 @@ export const Navbar = () => {
                 <Trophy className="h-4 w-4" />
                 LeetCode
               </Button>
+              <Button 
+                variant="ghost" 
+                onClick={() => navigate("/notes")}
+                className="hidden md:flex items-center gap-2"
+              >
+                <Code2 className="h-4 w-4" />
+                Notes
+              </Button>
             </>
           )}
           

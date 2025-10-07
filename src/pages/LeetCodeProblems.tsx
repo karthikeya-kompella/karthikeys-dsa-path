@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { Navbar } from "@/components/Navbar";
@@ -29,6 +30,7 @@ interface UserProgress {
 }
 
 const LeetCodeProblems = () => {
+  const navigate = useNavigate();
   const { user } = useAuth();
   const { toast } = useToast();
   const [problems, setProblems] = useState<LeetCodeProblem[]>([]);
@@ -48,20 +50,20 @@ const LeetCodeProblems = () => {
     setLoading(true);
     try {
       const { data: problemsData, error: problemsError } = await supabase
-        .from("leetcode_problems")
+        .from("leetcode_problems" as any)
         .select("*")
         .order("problem_number", { ascending: true });
 
       if (problemsError) throw problemsError;
-      setProblems(problemsData || []);
+      setProblems(problemsData as any || []);
 
       const { data: progressData, error: progressError } = await supabase
-        .from("user_leetcode_progress")
+        .from("user_leetcode_progress" as any)
         .select("*")
         .eq("user_id", user.id);
 
       if (progressError) throw progressError;
-      setUserProgress(progressData || []);
+      setUserProgress(progressData as any || []);
     } catch (error: any) {
       toast({
         title: "Error loading problems",
@@ -81,7 +83,7 @@ const LeetCodeProblems = () => {
 
       if (existingProgress) {
         const { error } = await supabase
-          .from("user_leetcode_progress")
+          .from("user_leetcode_progress" as any)
           .update({ 
             status,
             solved_at: status === "solved" ? new Date().toISOString() : null
@@ -91,7 +93,7 @@ const LeetCodeProblems = () => {
         if (error) throw error;
       } else {
         const { error } = await supabase
-          .from("user_leetcode_progress")
+          .from("user_leetcode_progress" as any)
           .insert({
             user_id: user.id,
             problem_id: problemId,
@@ -206,7 +208,8 @@ const LeetCodeProblems = () => {
                   return (
                     <Card
                       key={problem.id}
-                      className="shadow-card hover:shadow-card-hover transition-all duration-300"
+                      className="shadow-card hover:shadow-card-hover transition-all duration-300 cursor-pointer"
+                      onClick={() => navigate(`/leetcode/${problem.id}`)}
                     >
                       <CardHeader>
                         <div className="flex items-start justify-between">
@@ -245,7 +248,10 @@ const LeetCodeProblems = () => {
                             <Button
                               variant="ghost"
                               size="icon"
-                              onClick={() => window.open(problem.leetcode_url, "_blank")}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                window.open(problem.leetcode_url, "_blank");
+                              }}
                               className="text-primary hover:text-primary/80"
                             >
                               <ExternalLink className="h-5 w-5" />

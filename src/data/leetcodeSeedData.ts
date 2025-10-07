@@ -1,5 +1,5 @@
 // Sample LeetCode problems - you can add more problems here
-export const leetcodeSeedProblems = [
+export const leetcodeSeedProblems: any[] = [
   // Arrays - Easy
   {
     problem_number: 1,
