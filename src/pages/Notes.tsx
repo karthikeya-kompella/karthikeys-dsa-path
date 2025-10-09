@@ -171,7 +171,10 @@ const Notes = () => {
         {/* Sidebar */}
         <div className="w-64 border-r border-border bg-card/50 overflow-y-auto">
           <div className="p-4 border-b border-border space-y-3">
-            <AddNoteDialog onSuccess={fetchNotes} />
+            <AddNoteDialog onSuccess={(noteId) => {
+              fetchNotes();
+              navigate(`/notes/${noteId}`);
+            }} />
             <div className="relative">
               <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input

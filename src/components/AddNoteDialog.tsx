@@ -21,7 +21,7 @@ const noteSchema = z.object({
 });
 
 interface AddNoteDialogProps {
-  onSuccess: () => void;
+  onSuccess: (noteId: string) => void;
 }
 
 export const AddNoteDialog = ({ onSuccess }: AddNoteDialogProps) => {
@@ -48,15 +48,17 @@ export const AddNoteDialog = ({ onSuccess }: AddNoteDialogProps) => {
 
       setLoading(true);
 
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("user_notes" as any)
         .insert({
           user_id: user.id,
           title: validatedData.title,
           content: "",
-        });
+        })
+        .select()
+        .single();
 
-      if (error) throw error;
+      if (error || !data) throw error || new Error("Failed to create note");
 
       toast({
         title: "Note created!",
@@ -65,7 +67,7 @@ export const AddNoteDialog = ({ onSuccess }: AddNoteDialogProps) => {
 
       setTitle("");
       setOpen(false);
-      onSuccess();
+      onSuccess((data as any).id);
     } catch (error: any) {
       if (error instanceof z.ZodError) {
         toast({
