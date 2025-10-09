@@ -7,7 +7,9 @@ import { AddTopicDialog } from "@/components/AddTopicDialog";
 import { SeedTopicsDialog } from "@/components/SeedTopicsDialog";
 import { TopicCard } from "@/components/TopicCard";
 import { DSAAssistant } from "@/components/DSAAssistant";
-import { Loader2 } from "lucide-react";
+import { Loader2, ExternalLink, Code2, BookOpen } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 interface Topic {
   id: string;
@@ -128,6 +130,89 @@ const Dashboard = () => {
               <div className="text-3xl font-bold text-pink-400 mb-2">0</div>
               <div className="text-sm text-muted-foreground">Problems</div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-muted/50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold mb-2">Quick Resources</h2>
+            <p className="text-muted-foreground">Jump to popular DSA problems and tutorials</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <Card className="hover:shadow-lg transition-shadow">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Code2 className="h-5 w-5 text-orange-500" />
+                  LeetCode Problems
+                </CardTitle>
+                <CardDescription>Practice coding problems by difficulty</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <Button variant="outline" className="w-full justify-between" asChild>
+                  <a href="https://leetcode.com/problemset/?difficulty=EASY" target="_blank" rel="noopener noreferrer">
+                    Easy Problems
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </Button>
+                <Button variant="outline" className="w-full justify-between" asChild>
+                  <a href="https://leetcode.com/problemset/?difficulty=MEDIUM" target="_blank" rel="noopener noreferrer">
+                    Medium Problems
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </Button>
+                <Button variant="outline" className="w-full justify-between" asChild>
+                  <a href="https://leetcode.com/problemset/?difficulty=HARD" target="_blank" rel="noopener noreferrer">
+                    Hard Problems
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </Button>
+                <Button variant="outline" className="w-full justify-between" asChild>
+                  <a href="https://leetcode.com/problem-list/top-interview-questions/" target="_blank" rel="noopener noreferrer">
+                    Top Interview Questions
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="hover:shadow-lg transition-shadow">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <BookOpen className="h-5 w-5 text-green-600" />
+                  GeeksforGeeks
+                </CardTitle>
+                <CardDescription>Learn DSA concepts and practice</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <Button variant="outline" className="w-full justify-between" asChild>
+                  <a href="https://www.geeksforgeeks.org/data-structures/" target="_blank" rel="noopener noreferrer">
+                    Data Structures
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </Button>
+                <Button variant="outline" className="w-full justify-between" asChild>
+                  <a href="https://www.geeksforgeeks.org/fundamentals-of-algorithms/" target="_blank" rel="noopener noreferrer">
+                    Algorithms
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </Button>
+                <Button variant="outline" className="w-full justify-between" asChild>
+                  <a href="https://www.geeksforgeeks.org/explore?page=1&sortBy=submissions&itm_source=geeksforgeeks&itm_medium=main_header&itm_campaign=practice_header" target="_blank" rel="noopener noreferrer">
+                    Practice Problems
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </Button>
+                <Button variant="outline" className="w-full justify-between" asChild>
+                  <a href="https://www.geeksforgeeks.org/top-100-data-structure-and-algorithms-dsa-interview-questions-topic-wise/" target="_blank" rel="noopener noreferrer">
+                    Top 100 DSA Problems
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </Button>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
