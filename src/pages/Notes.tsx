@@ -10,6 +10,9 @@ import { AddNoteDialog } from "@/components/AddNoteDialog";
 import { ArrowLeft, Trash2, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
+import { DSAAssistant } from "@/components/DSAAssistant";
+import { Search, Tag } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 interface Note {
   id: string;
@@ -31,12 +34,17 @@ const Notes = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [editingTitle, setEditingTitle] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     if (user) {
       fetchNotes();
     }
   }, [user]);
+
+  const filteredNotes = notes.filter(note => 
+    note.title.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   useEffect(() => {
     if (id && notes.length > 0) {
@@ -162,16 +170,25 @@ const Notes = () => {
       <div className="flex h-[calc(100vh-64px)]">
         {/* Sidebar */}
         <div className="w-64 border-r border-border bg-card/50 overflow-y-auto">
-          <div className="p-4 border-b border-border">
+          <div className="p-4 border-b border-border space-y-3">
             <AddNoteDialog onSuccess={fetchNotes} />
+            <div className="relative">
+              <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Search notes..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-8"
+              />
+            </div>
           </div>
           <div className="p-2">
-            {notes.length === 0 ? (
+            {filteredNotes.length === 0 ? (
               <div className="text-center py-8 px-4 text-muted-foreground text-sm">
-                No notes yet. Create your first note!
+                {searchQuery ? "No notes found" : "No notes yet. Create your first note!"}
               </div>
             ) : (
-              notes.map((note) => (
+              filteredNotes.map((note) => (
                 <div
                   key={note.id}
                   onClick={() => navigate(`/notes/${note.id}`)}
@@ -268,6 +285,8 @@ const Notes = () => {
           )}
         </div>
       </div>
+      
+      <DSAAssistant />
     </div>
   );
 };

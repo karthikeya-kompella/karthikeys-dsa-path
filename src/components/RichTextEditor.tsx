@@ -69,6 +69,41 @@ export const RichTextEditor = ({ content, onChange, editable = true }: RichTextE
       attributes: {
         class: 'prose prose-invert max-w-none focus:outline-none min-h-[400px] p-4',
       },
+      handlePaste: (view, event) => {
+        const clipboardData = event.clipboardData;
+        if (!clipboardData) return false;
+
+        // Try to get HTML content first to preserve formatting
+        const html = clipboardData.getData('text/html');
+        if (html) {
+          // Let TipTap handle HTML paste naturally to preserve formatting
+          return false;
+        }
+
+        // For plain text, detect code and preserve structure
+        const text = clipboardData.getData('text/plain');
+        if (text) {
+          // Check if it looks like code (indentation or common code patterns)
+          const looksLikeCode = /^(\s{2,}|\t)/.test(text) || 
+                                /^(function|const|let|var|class|import|export|if|for|while|def|public|private)/m.test(text);
+          
+          if (looksLikeCode) {
+            // Insert as code block
+            event.preventDefault();
+            view.dispatch(
+              view.state.tr.replaceSelectionWith(
+                view.state.schema.nodes.codeBlock.create({}, 
+                  view.state.schema.text(text)
+                )
+              )
+            );
+            return true;
+          }
+        }
+        
+        // Let TipTap handle normal text paste
+        return false;
+      },
     },
   });
 

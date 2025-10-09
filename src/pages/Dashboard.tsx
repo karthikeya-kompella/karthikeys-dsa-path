@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { AddTopicDialog } from "@/components/AddTopicDialog";
 import { SeedTopicsDialog } from "@/components/SeedTopicsDialog";
 import { TopicCard } from "@/components/TopicCard";
+import { DSAAssistant } from "@/components/DSAAssistant";
 import { Loader2 } from "lucide-react";
 
 interface Topic {
@@ -170,6 +171,8 @@ const Dashboard = () => {
           )}
         </div>
       </section>
+      
+      <DSAAssistant />
     </div>
   );
 };
