@@ -17,7 +17,7 @@ All colors MUST be HSL.
     --popover: 224 47% 14%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 263 70% 60%;
+    --primary: 280 100% 70%;
     --primary-foreground: 210 40% 98%;
 
     --secondary: 217 33% 20%;
@@ -34,18 +34,18 @@ All colors MUST be HSL.
 
     --border: 217 33% 24%;
     --input: 217 33% 24%;
-    --ring: 263 70% 60%;
+    --ring: 280 100% 70%;
 
     --radius: 0.75rem;
 
-    --gradient-hero: linear-gradient(135deg, hsl(263 70% 35%), hsl(210 100% 25%));
-    --gradient-card: linear-gradient(145deg, hsl(263 70% 60% / 0.1), hsl(210 100% 60% / 0.08));
-    --gradient-mesh: radial-gradient(at 40% 20%, hsl(263 70% 35%) 0px, transparent 50%),
-                      radial-gradient(at 80% 0%, hsl(210 100% 25%) 0px, transparent 50%),
-                      radial-gradient(at 0% 50%, hsl(263 70% 35%) 0px, transparent 50%);
-    --shadow-card: 0 4px 24px -2px hsl(263 70% 60% / 0.2);
-    --shadow-hover: 0 8px 32px -4px hsl(263 70% 60% / 0.35);
-    --shadow-glow: 0 0 40px hsl(263 70% 60% / 0.3);
+    --gradient-hero: linear-gradient(135deg, hsl(280 100% 70% / 0.2), hsl(320 100% 70% / 0.1));
+    --gradient-card: linear-gradient(135deg, hsl(280 100% 70% / 0.1), hsl(320 100% 70% / 0.05));
+    --gradient-mesh: radial-gradient(at 40% 20%, hsl(280 100% 70% / 0.3) 0, transparent 50%),
+                     radial-gradient(at 80% 0%, hsl(320 100% 70% / 0.3) 0, transparent 50%),
+                     radial-gradient(at 0% 50%, hsl(200 100% 60% / 0.3) 0, transparent 50%);
+    --shadow-card: 0 4px 6px -1px hsl(280 100% 70% / 0.1), 0 2px 4px -1px hsl(280 100% 70% / 0.06);
+    --shadow-hover: 0 10px 15px -3px hsl(280 100% 70% / 0.2), 0 4px 6px -2px hsl(280 100% 70% / 0.1);
+    --shadow-glow: 0 0 40px hsl(280 100% 70% / 0.4);
   }
 }
 

@@ -1,6 +1,6 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
-import { Code2, LogOut, User, Trophy } from "lucide-react";
+import { Code2, LogOut, User, Trophy, Instagram, Map } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import {
   DropdownMenu,
@@ -51,6 +51,24 @@ export const Navbar = () => {
               >
                 <Code2 className="h-4 w-4" />
                 Notes
+              </Button>
+              <Button 
+                variant="ghost" 
+                onClick={() => navigate("/roadmap")}
+                className="hidden md:flex items-center gap-2"
+              >
+                <Map className="h-4 w-4" />
+                Roadmap
+              </Button>
+              <Button 
+                variant="ghost" 
+                asChild
+                className="hidden md:flex items-center gap-2"
+              >
+                <a href="https://instagram.com/yourstrulykarthikeya" target="_blank" rel="noopener noreferrer">
+                  <Instagram className="h-4 w-4" />
+                  @yourstrulykarthikeya
+                </a>
               </Button>
             </>
           )}

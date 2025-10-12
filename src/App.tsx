@@ -13,6 +13,7 @@ import LeetCodeProblems from "./pages/LeetCodeProblems";
 import LeetCodeProblemDetail from "./pages/LeetCodeProblemDetail";
 import CustomProblemDetail from "./pages/CustomProblemDetail";
 import Notes from "./pages/Notes";
+import Roadmap from "./pages/Roadmap";
 
 const queryClient = new QueryClient();
 
@@ -33,6 +34,7 @@ const App = () => (
             <Route path="/leetcode/custom/:id" element={<CustomProblemDetail />} />
             <Route path="/notes" element={<Notes />} />
             <Route path="/notes/:id" element={<Notes />} />
+            <Route path="/roadmap" element={<Roadmap />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

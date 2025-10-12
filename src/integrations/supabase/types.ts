@@ -127,6 +127,48 @@ export type Database = {
         }
         Relationships: []
       }
+      roadmap_items: {
+        Row: {
+          color: string
+          connected_to: string[] | null
+          created_at: string
+          description: string | null
+          id: string
+          position_x: number
+          position_y: number
+          status: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          color?: string
+          connected_to?: string[] | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          position_x?: number
+          position_y?: number
+          status?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          color?: string
+          connected_to?: string[] | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          position_x?: number
+          position_y?: number
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       solutions: {
         Row: {
           code: string

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Bot, Send, X, Loader2 } from "lucide-react";
+import { Bot, Send, X, Loader2, Sparkles, Code, Terminal } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -73,7 +73,6 @@ export const DSAAssistant = () => {
       const decoder = new TextDecoder();
       let assistantContent = "";
       
-      // Add assistant message placeholder
       setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
 
       let textBuffer = "";
@@ -123,7 +122,6 @@ export const DSAAssistant = () => {
         description: "Failed to get response from AI assistant",
         variant: "destructive",
       });
-      // Remove the empty assistant message
       setMessages((prev) => prev.slice(0, -1));
     } finally {
       setIsLoading(false);
@@ -134,61 +132,103 @@ export const DSAAssistant = () => {
     return (
       <Button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-8 right-8 rounded-full h-14 w-14 shadow-lg"
+        className="fixed bottom-8 right-8 rounded-full h-16 w-16 shadow-2xl bg-gradient-to-br from-primary via-purple-500 to-pink-500 hover:shadow-primary/50 transition-all duration-300 hover:scale-110 group"
         size="icon"
       >
-        <Bot className="h-6 w-6" />
+        <div className="relative">
+          <Bot className="h-7 w-7 animate-pulse" />
+          <Sparkles className="h-4 w-4 absolute -top-1 -right-1 text-yellow-300 animate-ping" />
+        </div>
       </Button>
     );
   }
 
   return (
-    <Card className="fixed bottom-8 right-8 w-96 h-[600px] shadow-2xl flex flex-col">
-      <div className="flex items-center justify-between p-4 border-b">
-        <div className="flex items-center gap-2">
-          <Bot className="h-5 w-5 text-primary" />
-          <h3 className="font-semibold">DSA Assistant</h3>
+    <Card className="fixed bottom-8 right-8 w-[420px] h-[650px] shadow-2xl flex flex-col border-2 border-primary/30 bg-card/95 backdrop-blur-md overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-mesh opacity-10 pointer-events-none"></div>
+      
+      <div className="flex items-center justify-between p-4 border-b border-border bg-gradient-to-r from-primary/10 via-purple-500/10 to-pink-500/10 relative z-10">
+        <div className="flex items-center gap-3">
+          <div className="relative">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary via-purple-500 to-pink-500 rounded-full blur-md opacity-60 animate-pulse"></div>
+            <div className="relative p-2 rounded-full bg-gradient-to-br from-primary via-purple-500 to-pink-500">
+              <Bot className="h-5 w-5 text-primary-foreground" />
+            </div>
+          </div>
+          <div>
+            <h3 className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-pink-400 flex items-center gap-2">
+              KARTHIKEYA'S AGENT
+              <Terminal className="h-3 w-3 text-primary animate-pulse" />
+            </h3>
+            <p className="text-xs text-muted-foreground font-mono">// Your DSA Companion</p>
+          </div>
         </div>
-        <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          onClick={() => setIsOpen(false)}
+          className="hover:bg-destructive/10 hover:text-destructive transition-colors"
+        >
           <X className="h-4 w-4" />
         </Button>
       </div>
 
-      <ScrollArea ref={scrollRef} className="flex-1 p-4">
+      <ScrollArea ref={scrollRef} className="flex-1 p-4 relative z-10">
         {messages.length === 0 ? (
-          <div className="text-center text-muted-foreground py-8">
-            <Bot className="h-12 w-12 mx-auto mb-4 opacity-50" />
-            <p>Ask me anything about DSA!</p>
-            <p className="text-sm mt-2">
-              I can help with algorithms, data structures, LeetCode problems, and more.
+          <div className="text-center py-8">
+            <div className="relative inline-block mb-6">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary via-purple-500 to-pink-500 rounded-full blur-xl opacity-40 animate-pulse"></div>
+              <div className="relative p-4 rounded-full bg-gradient-to-br from-primary/20 via-purple-500/20 to-pink-500/20 border border-primary/30">
+                <Code className="h-12 w-12 text-primary" />
+              </div>
+            </div>
+            <h4 className="text-lg font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-pink-400">
+              Hey there, coder! 👋
+            </h4>
+            <p className="text-muted-foreground text-sm mb-4">
+              I'm KARTHIKEYA'S AGENT - your personal DSA tutor
             </p>
+            <div className="space-y-2 text-left max-w-xs mx-auto">
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="h-4 w-4 text-primary" />
+                <span>Explain algorithms & data structures</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Code className="h-4 w-4 text-purple-400" />
+                <span>Debug your LeetCode solutions</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Terminal className="h-4 w-4 text-pink-400" />
+                <span>Optimize time & space complexity</span>
+              </div>
+            </div>
           </div>
         ) : (
           <div className="space-y-4">
             {messages.map((msg, idx) => (
               <div
                 key={idx}
-                className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
+                className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"} animate-fade-in`}
               >
                 <div
-                  className={`rounded-lg px-4 py-2 max-w-[85%] ${
+                  className={`rounded-2xl px-4 py-3 max-w-[85%] ${
                     msg.role === "user"
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-muted"
+                      ? "bg-gradient-to-br from-primary via-purple-500 to-pink-500 text-primary-foreground shadow-lg"
+                      : "bg-muted border border-border shadow-md"
                   }`}
                 >
                   {msg.role === "assistant" ? (
-                    <div className="prose prose-sm dark:prose-invert max-w-none">
+                    <div className="prose prose-sm dark:prose-invert max-w-none prose-pre:bg-background prose-code:text-primary">
                       <ReactMarkdown
                         remarkPlugins={[remarkGfm]}
                         components={{
                           code: ({ node, inline, className, children, ...props }: any) => {
                             return inline ? (
-                              <code className="bg-background px-1 rounded text-xs" {...props}>
+                              <code className="bg-background/50 px-1.5 py-0.5 rounded text-xs font-mono border border-border" {...props}>
                                 {children}
                               </code>
                             ) : (
-                              <code className="block bg-background p-2 rounded text-xs overflow-x-auto" {...props}>
+                              <code className="block bg-background p-3 rounded-lg text-xs overflow-x-auto font-mono border border-border" {...props}>
                                 {children}
                               </code>
                             );
@@ -205,9 +245,12 @@ export const DSAAssistant = () => {
               </div>
             ))}
             {isLoading && (
-              <div className="flex justify-start">
-                <div className="bg-muted rounded-lg px-4 py-2">
-                  <Loader2 className="h-4 w-4 animate-spin" />
+              <div className="flex justify-start animate-fade-in">
+                <div className="bg-muted rounded-2xl px-4 py-3 border border-border shadow-md">
+                  <div className="flex items-center gap-2">
+                    <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                    <span className="text-sm text-muted-foreground font-mono">Processing...</span>
+                  </div>
                 </div>
               </div>
             )}
@@ -215,7 +258,7 @@ export const DSAAssistant = () => {
         )}
       </ScrollArea>
 
-      <div className="p-4 border-t">
+      <div className="p-4 border-t border-border relative z-10 bg-card/50 backdrop-blur-sm">
         <div className="flex gap-2">
           <Textarea
             value={input}
@@ -226,12 +269,17 @@ export const DSAAssistant = () => {
                 streamChat();
               }
             }}
-            placeholder="Ask about algorithms, data structures..."
-            className="min-h-[60px] resize-none"
+            placeholder="Ask me anything about DSA..."
+            className="min-h-[60px] resize-none border-border focus:border-primary transition-colors font-mono text-sm"
             disabled={isLoading}
           />
-          <Button onClick={streamChat} disabled={isLoading || !input.trim()} size="icon">
-            <Send className="h-4 w-4" />
+          <Button 
+            onClick={streamChat} 
+            disabled={isLoading || !input.trim()} 
+            size="icon"
+            className="h-[60px] w-[60px] bg-gradient-to-br from-primary via-purple-500 to-pink-500 hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 hover:scale-105"
+          >
+            <Send className="h-5 w-5" />
           </Button>
         </div>
       </div>
