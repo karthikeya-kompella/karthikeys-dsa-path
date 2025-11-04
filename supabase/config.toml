@@ -1,4 +1,1 @@
 project_id = "wacttldrqclubswlcfjf"
-
-[functions.dsa-assistant]
-verify_jwt = false

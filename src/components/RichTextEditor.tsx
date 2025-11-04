@@ -8,6 +8,7 @@ import { TableRow } from '@tiptap/extension-table-row';
 import { TableCell } from '@tiptap/extension-table-cell';
 import { TableHeader } from '@tiptap/extension-table-header';
 import { common, createLowlight } from 'lowlight';
+import DOMPurify from 'dompurify';
 
 const lowlight = createLowlight(common);
 import { Button } from '@/components/ui/button';
@@ -63,7 +64,13 @@ export const RichTextEditor = ({ content, onChange, editable = true }: RichTextE
     content,
     editable,
     onUpdate: ({ editor }) => {
-      onChange(editor.getHTML());
+      const html = editor.getHTML();
+      // Sanitize HTML to prevent XSS attacks
+      const sanitized = DOMPurify.sanitize(html, {
+        ALLOWED_TAGS: ['p', 'br', 'strong', 'em', 'u', 'h1', 'h2', 'h3', 'ul', 'ol', 'li', 'blockquote', 'pre', 'code', 'a', 'img', 'table', 'tr', 'td', 'th', 'tbody', 'thead', 's', 'span', 'div'],
+        ALLOWED_ATTR: ['href', 'src', 'alt', 'class', 'colspan', 'rowspan', 'data-language'],
+      });
+      onChange(sanitized);
     },
     editorProps: {
       attributes: {
