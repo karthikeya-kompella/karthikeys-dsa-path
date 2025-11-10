@@ -93,13 +93,17 @@ const Roadmap = () => {
     if (!user || !newTitle.trim()) return;
 
     try {
+      // Clamp positions to prevent UI overflow and database issues
+      const clampedX = Math.max(0, Math.min(Math.random() * 400, 2000));
+      const clampedY = Math.max(0, Math.min(Math.random() * 300 + 50, 2000));
+      
       const { error } = await supabase.from("roadmap_items").insert({
         user_id: user.id,
         title: newTitle,
         description: newDescription || null,
         color: selectedColor,
-        position_x: Math.random() * 400,
-        position_y: Math.random() * 300 + 50,
+        position_x: clampedX,
+        position_y: clampedY,
       });
 
       if (error) throw error;
@@ -160,10 +164,14 @@ const Roadmap = () => {
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
+    // Clamp positions to prevent extreme values and UI issues
+    const clampedX = Math.max(0, Math.min(x, 2000));
+    const clampedY = Math.max(0, Math.min(y, 2000));
+
     try {
       const { error } = await supabase
         .from("roadmap_items")
-        .update({ position_x: x, position_y: y })
+        .update({ position_x: clampedX, position_y: clampedY })
         .eq("id", itemId);
 
       if (error) throw error;
