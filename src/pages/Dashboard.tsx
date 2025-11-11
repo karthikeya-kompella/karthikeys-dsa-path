@@ -10,6 +10,7 @@ import { DSAAssistant } from "@/components/DSAAssistant";
 import { Loader2, ExternalLink, Code2, BookOpen } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import poMeditation from "@/assets/po-meditation.png";
 
 interface Topic {
   id: string;
@@ -76,6 +77,11 @@ const Dashboard = () => {
       <section className="relative py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-mesh opacity-30"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-purple-500/5 to-transparent"></div>
+        
+        {/* Po meditation image */}
+        <div className="absolute top-10 right-10 opacity-20 pointer-events-none hidden lg:block">
+          <img src={poMeditation} alt="" className="w-64 h-64 object-contain animate-pulse" />
+        </div>
         
         {/* Floating code symbols */}
         <div className="absolute top-20 left-10 text-6xl opacity-10 animate-pulse">{"{ }"}</div>

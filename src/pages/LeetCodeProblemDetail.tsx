@@ -10,6 +10,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RichTextEditor } from "@/components/RichTextEditor";
 import { ExternalLink, Loader2, ArrowLeft } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { KungFuCelebration } from "@/components/KungFuCelebration";
+import poTraining from "@/assets/po-training.png";
 
 interface LeetCodeProblem {
   id: string;
@@ -45,6 +47,7 @@ const LeetCodeProblemDetail = () => {
   const [loading, setLoading] = useState(true);
   const [notes, setNotes] = useState("");
   const [editingNotes, setEditingNotes] = useState(false);
+  const [showCelebration, setShowCelebration] = useState(false);
 
   useEffect(() => {
     if (user && id) {
@@ -155,10 +158,15 @@ const LeetCodeProblemDetail = () => {
         if (error) throw error;
       }
 
-      toast({
-        title: "Progress updated",
-        description: "Your progress has been saved.",
-      });
+      // Show celebration for solved problems
+      if (status === "solved") {
+        setShowCelebration(true);
+      } else {
+        toast({
+          title: "Progress updated",
+          description: "Your progress has been saved.",
+        });
+      }
 
       fetchProblemAndProgress();
     } catch (error: any) {
@@ -211,10 +219,16 @@ const LeetCodeProblemDetail = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <KungFuCelebration show={showCelebration} onComplete={() => setShowCelebration(false)} />
       <Navbar />
       
-      <div className="bg-gradient-hero py-12">
-        <div className="container mx-auto px-4">
+      <div className="bg-gradient-hero py-12 relative overflow-hidden">
+        {/* Decorative Po in corner */}
+        <div className="absolute right-8 bottom-0 opacity-20 pointer-events-none hidden md:block">
+          <img src={poTraining} alt="" className="w-48 h-48 object-contain" />
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
           <Button
             variant="ghost"
             size="sm"

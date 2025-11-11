@@ -12,6 +12,8 @@ import { useToast } from "@/hooks/use-toast";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AddCustomProblemDialog } from "@/components/AddCustomProblemDialog";
 import { DSAAssistant } from "@/components/DSAAssistant";
+import { KungFuCelebration } from "@/components/KungFuCelebration";
+import poTraining from "@/assets/po-training.png";
 
 interface LeetCodeProblem {
   id: string;
@@ -40,6 +42,7 @@ const LeetCodeProblems = () => {
   const [userProgress, setUserProgress] = useState<UserProgress[]>([]);
   const [loading, setLoading] = useState(true);
   const [filterDifficulty, setFilterDifficulty] = useState<string>("all");
+  const [showCelebration, setShowCelebration] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -168,10 +171,15 @@ const LeetCodeProblems = () => {
 
       await fetchProblemsAndProgress();
       
-      toast({
-        title: "Progress updated",
-        description: "Your progress has been saved.",
-      });
+      // Show celebration for solved problems
+      if (status === "solved") {
+        setShowCelebration(true);
+      } else {
+        toast({
+          title: "Progress updated",
+          description: "Your progress has been saved.",
+        });
+      }
     } catch (error: any) {
       toast({
         title: "Error updating progress",
@@ -233,10 +241,16 @@ const LeetCodeProblems = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <KungFuCelebration show={showCelebration} onComplete={() => setShowCelebration(false)} />
       <Navbar />
       
-      <div className="bg-gradient-hero py-12">
-        <div className="container mx-auto px-4">
+      <div className="bg-gradient-hero py-12 relative overflow-hidden">
+        {/* Decorative Po in corner */}
+        <div className="absolute right-8 bottom-0 opacity-20 pointer-events-none hidden md:block">
+          <img src={poTraining} alt="" className="w-48 h-48 object-contain" />
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">LeetCode Problems</h1>
           <p className="text-xl text-white/90 mb-6">Track your progress across all problems</p>
           
