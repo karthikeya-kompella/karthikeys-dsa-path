@@ -33,10 +33,10 @@ interface RoadmapItem {
 
 const colors = [
   { name: "primary", bg: "bg-primary/20", border: "border-primary", text: "text-primary" },
-  { name: "purple", bg: "bg-purple-500/20", border: "border-purple-500", text: "text-purple-400" },
-  { name: "pink", bg: "bg-pink-500/20", border: "border-pink-500", text: "text-pink-400" },
-  { name: "cyan", bg: "bg-cyan-500/20", border: "border-cyan-500", text: "text-cyan-400" },
-  { name: "green", bg: "bg-green-500/20", border: "border-green-500", text: "text-green-400" },
+  { name: "bamboo", bg: "bg-green-500/20", border: "border-green-500", text: "text-green-400" },
+  { name: "gold", bg: "bg-yellow-500/20", border: "border-yellow-500", text: "text-yellow-400" },
+  { name: "jade", bg: "bg-emerald-500/20", border: "border-emerald-500", text: "text-emerald-400" },
+  { name: "lotus", bg: "bg-pink-500/20", border: "border-pink-500", text: "text-pink-400" },
 ];
 
 const Roadmap = () => {
@@ -201,15 +201,15 @@ const Roadmap = () => {
       <div className="container mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-primary via-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <h2 className="text-4xl font-bold mb-2 bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
               Your DSA Roadmap
-            </h1>
-            <p className="text-muted-foreground font-mono">// Build your path to success</p>
+            </h2>
+            <p className="text-muted-foreground font-mono">// Build your path to mastery</p>
           </div>
 
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-              <Button className="bg-gradient-to-r from-primary via-purple-500 to-pink-500 shadow-lg hover:shadow-primary/50">
+              <Button className="bg-gradient-to-r from-primary via-accent to-secondary shadow-lg hover:shadow-primary/50 text-primary-foreground">
                 <Plus className="h-4 w-4 mr-2" />
                 Add Goal
               </Button>

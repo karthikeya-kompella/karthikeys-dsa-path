@@ -90,17 +90,17 @@ const Dashboard = () => {
         
         <div className="container mx-auto px-4 relative z-10 text-center">
           <div className="inline-block mb-4 px-4 py-2 bg-primary/10 rounded-full border border-primary/20">
-            <span className="text-sm font-mono text-primary">// Your Personal Code Journal</span>
+            <span className="text-sm font-mono text-primary">🥋 Your Personal Code Dojo</span>
           </div>
           
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
-            Welcome to{" "}
-            <span className="bg-gradient-to-r from-primary via-purple-400 to-pink-400 bg-clip-text text-transparent">
-              Karthikeya's
-            </span>
-            <br />
-            <span className="text-4xl md:text-6xl">DSA Workspace</span>
-          </h1>
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
+              Welcome to{" "}
+              <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
+                Karthikeya's
+              </span>
+              <br />
+              <span className="text-4xl md:text-6xl">DSA Dojo</span>
+            </h1>
           
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
             Master Data Structures & Algorithms with your personalized learning hub.
