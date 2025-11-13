@@ -43,6 +43,7 @@ export const AddTopicDialog = ({ onSuccess }: { onSuccess: () => void }) => {
     category: categories[0],
     icon: iconOptions[0],
     theory: "",
+    codes: "",
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -69,6 +70,7 @@ export const AddTopicDialog = ({ onSuccess }: { onSuccess: () => void }) => {
         category: categories[0],
         icon: iconOptions[0],
         theory: "",
+        codes: "",
       });
       setOpen(false);
       onSuccess();
@@ -176,6 +178,28 @@ Key concepts and theory here...
 2. Pattern two"
               value={form.theory}
               onChange={(e) => setForm({ ...form, theory: e.target.value })}
+              className="min-h-[200px] font-mono text-sm"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="codes">Code Examples (Markdown supported)</Label>
+            <Textarea
+              id="codes"
+              placeholder="```javascript
+// Example implementation
+function example() {
+  // Your code here
+}
+```
+
+```python
+# Python implementation
+def example():
+    pass
+```"
+              value={form.codes}
+              onChange={(e) => setForm({ ...form, codes: e.target.value })}
               className="min-h-[200px] font-mono text-sm"
             />
           </div>

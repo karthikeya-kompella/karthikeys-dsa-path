@@ -219,6 +219,7 @@ export type Database = {
       topics: {
         Row: {
           category: string
+          codes: string | null
           created_at: string
           description: string | null
           icon: string
@@ -230,6 +231,7 @@ export type Database = {
         }
         Insert: {
           category: string
+          codes?: string | null
           created_at?: string
           description?: string | null
           icon?: string
@@ -241,6 +243,7 @@ export type Database = {
         }
         Update: {
           category?: string
+          codes?: string | null
           created_at?: string
           description?: string | null
           icon?: string

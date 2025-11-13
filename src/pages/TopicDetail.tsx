@@ -25,6 +25,7 @@ interface Topic {
   title: string;
   description: string | null;
   theory: string | null;
+  codes: string | null;
   category: string;
 }
 
@@ -38,6 +39,8 @@ const NewTopicDetail = () => {
   const [loading, setLoading] = useState(true);
   const [isEditingNotes, setIsEditingNotes] = useState(false);
   const [notesContent, setNotesContent] = useState("");
+  const [isEditingCodes, setIsEditingCodes] = useState(false);
+  const [codesContent, setCodesContent] = useState("");
 
   const fetchTopicAndProblems = async () => {
     if (!user || !topicId) return;
@@ -54,6 +57,7 @@ const NewTopicDetail = () => {
       if (topicError) throw topicError;
       setTopic(topicData);
       setNotesContent(topicData.theory || '');
+      setCodesContent(topicData.codes || '');
 
       const { data: problemsData, error: problemsError } = await supabase
         .from("problems")
@@ -135,6 +139,34 @@ const NewTopicDetail = () => {
     }
   };
 
+  const handleSaveCodes = async () => {
+    if (!topicId || !user) return;
+
+    try {
+      const { error } = await supabase
+        .from("topics")
+        .update({ codes: codesContent })
+        .eq("id", topicId)
+        .eq("user_id", user.id);
+
+      if (error) throw error;
+
+      setTopic((prev) => prev ? { ...prev, codes: codesContent } : null);
+      setIsEditingCodes(false);
+
+      toast({
+        title: "Codes saved",
+        description: "Your code examples have been updated successfully.",
+      });
+    } catch (error: any) {
+      toast({
+        title: "Error saving codes",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  };
+
   if (loading || !topic) {
     return (
       <div className="min-h-screen bg-background">
@@ -180,8 +212,9 @@ const NewTopicDetail = () => {
 
       <div className="container mx-auto px-4 py-12">
         <Tabs defaultValue="theory" className="w-full">
-          <TabsList className="grid w-full max-w-md grid-cols-2 mb-8">
+          <TabsList className="grid w-full max-w-xl grid-cols-3 mb-8">
             <TabsTrigger value="theory">Theory & Notes</TabsTrigger>
+            <TabsTrigger value="codes">Code Examples</TabsTrigger>
             <TabsTrigger value="problems">Problems ({problems.length})</TabsTrigger>
           </TabsList>
 
@@ -237,6 +270,65 @@ const NewTopicDetail = () => {
                       />
                     ) : (
                       <p className="text-muted-foreground">No theory notes yet. Click "Edit Notes" to add your notes.</p>
+                    )}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="codes" className="animate-fade-in">
+            <Card className="shadow-card">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <CardTitle className="text-2xl">Code Examples for {topic.title}</CardTitle>
+                    <CardDescription>Your code implementations and examples</CardDescription>
+                  </div>
+                  <div className="flex gap-2">
+                    {isEditingCodes ? (
+                      <>
+                        <Button onClick={handleSaveCodes} size="sm">
+                          <Save className="h-4 w-4 mr-2" />
+                          Save
+                        </Button>
+                        <Button
+                          variant="outline"
+                          onClick={() => {
+                            setIsEditingCodes(false);
+                            setCodesContent(topic.codes || '');
+                          }}
+                          size="sm"
+                        >
+                          Cancel
+                        </Button>
+                      </>
+                    ) : (
+                      <Button onClick={() => setIsEditingCodes(true)} size="sm" variant="outline">
+                        <Edit className="h-4 w-4 mr-2" />
+                        Edit Codes
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                {isEditingCodes ? (
+                  <RichTextEditor
+                    content={codesContent}
+                    onChange={setCodesContent}
+                    editable={true}
+                  />
+                ) : (
+                  <div className="prose prose-invert max-w-none">
+                    {topic.codes ? (
+                      <RichTextEditor
+                        content={topic.codes}
+                        onChange={() => {}}
+                        editable={false}
+                      />
+                    ) : (
+                      <p className="text-muted-foreground">No code examples yet. Click "Edit Codes" to add your implementations.</p>
                     )}
                   </div>
                 )}

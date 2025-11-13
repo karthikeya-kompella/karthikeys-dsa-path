@@ -23,7 +23,7 @@ export const PandaEyes = () => {
   }, []);
 
   return (
-    <div className="fixed top-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none">
+    <div className="fixed top-8 right-8 z-50 pointer-events-none">
       <div className="relative w-[200px] h-[200px]">
         {/* Panda Face */}
         <div className="absolute inset-0 bg-gradient-to-b from-slate-50 to-slate-100 rounded-full shadow-2xl border-8 border-slate-800">
