@@ -21,6 +21,7 @@ import {
 import { Plus, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
+import { useAudio } from "@/contexts/AudioContext";
 import { useToast } from "@/hooks/use-toast";
 import * as Icons from "lucide-react";
 
@@ -36,6 +37,7 @@ export const AddTopicDialog = ({ onSuccess }: { onSuccess: () => void }) => {
   const [loading, setLoading] = useState(false);
   const { user } = useAuth();
   const { toast } = useToast();
+  const { playSuccessSound } = useAudio();
 
   const [form, setForm] = useState({
     title: "",
@@ -59,6 +61,7 @@ export const AddTopicDialog = ({ onSuccess }: { onSuccess: () => void }) => {
 
       if (error) throw error;
 
+      playSuccessSound();
       toast({
         title: "Topic created!",
         description: "Your new topic has been added.",

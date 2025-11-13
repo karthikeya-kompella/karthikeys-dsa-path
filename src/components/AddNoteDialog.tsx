@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
+import { useAudio } from "@/contexts/AudioContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import {
@@ -27,6 +28,7 @@ interface AddNoteDialogProps {
 export const AddNoteDialog = ({ onSuccess }: AddNoteDialogProps) => {
   const { user } = useAuth();
   const { toast } = useToast();
+  const { playSuccessSound } = useAudio();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [title, setTitle] = useState("");
@@ -60,6 +62,7 @@ export const AddNoteDialog = ({ onSuccess }: AddNoteDialogProps) => {
 
       if (error || !data) throw error || new Error("Failed to create note");
 
+      playSuccessSound();
       toast({
         title: "Note created!",
         description: "Your new note has been created successfully.",

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
+import { useAudio } from "@/contexts/AudioContext";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -34,6 +35,7 @@ const NewTopicDetail = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { toast } = useToast();
+  const { playSuccessSound } = useAudio();
   const [topic, setTopic] = useState<Topic | null>(null);
   const [problems, setProblems] = useState<Problem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -126,6 +128,7 @@ const NewTopicDetail = () => {
       setTopic((prev) => prev ? { ...prev, theory: notesContent } : null);
       setIsEditingNotes(false);
 
+      playSuccessSound();
       toast({
         title: "Notes saved",
         description: "Your notes have been updated successfully.",
@@ -154,6 +157,7 @@ const NewTopicDetail = () => {
       setTopic((prev) => prev ? { ...prev, codes: codesContent } : null);
       setIsEditingCodes(false);
 
+      playSuccessSound();
       toast({
         title: "Codes saved",
         description: "Your code examples have been updated successfully.",

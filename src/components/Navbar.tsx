@@ -2,6 +2,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Code2, LogOut, User, Trophy, Instagram, Map } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { AudioSettings } from "@/components/AudioSettings";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -70,6 +71,7 @@ export const Navbar = () => {
                   @yourstrulykarthikeya
                 </a>
               </Button>
+              <AudioSettings />
             </>
           )}
           

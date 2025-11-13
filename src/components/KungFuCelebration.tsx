@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import poCelebration from "@/assets/po-celebration.png";
 import { Sparkles } from "lucide-react";
+import { useAudio } from "@/contexts/AudioContext";
 
 interface KungFuCelebrationProps {
   show: boolean;
@@ -9,17 +10,19 @@ interface KungFuCelebrationProps {
 
 export const KungFuCelebration = ({ show, onComplete }: KungFuCelebrationProps) => {
   const [visible, setVisible] = useState(false);
+  const { playCelebrationSound } = useAudio();
 
   useEffect(() => {
     if (show) {
       setVisible(true);
+      playCelebrationSound();
       const timer = setTimeout(() => {
         setVisible(false);
         onComplete?.();
       }, 3000);
       return () => clearTimeout(timer);
     }
-  }, [show, onComplete]);
+  }, [show, onComplete, playCelebrationSound]);
 
   if (!visible) return null;
 

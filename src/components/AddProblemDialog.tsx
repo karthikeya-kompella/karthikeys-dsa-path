@@ -21,6 +21,7 @@ import {
 import { Plus, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
+import { useAudio } from "@/contexts/AudioContext";
 import { useToast } from "@/hooks/use-toast";
 
 const difficulties = ["Easy", "Medium", "Hard"];
@@ -30,6 +31,7 @@ export const AddProblemDialog = ({ topicId, onSuccess }: { topicId: string; onSu
   const [loading, setLoading] = useState(false);
   const { user } = useAuth();
   const { toast } = useToast();
+  const { playSuccessSound } = useAudio();
 
   const [form, setForm] = useState({
     title: "",
@@ -52,6 +54,7 @@ export const AddProblemDialog = ({ topicId, onSuccess }: { topicId: string; onSu
 
       if (error) throw error;
 
+      playSuccessSound();
       toast({
         title: "Problem added!",
         description: "Your problem has been added to this topic.",
