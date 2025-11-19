@@ -24,31 +24,31 @@ const queryClient = new QueryClient();
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <KungFuBackground />
-      <PandaEyes />
-      <ChineseMusicPlayer />
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <AuthProvider>
-          <AudioProvider>
+      <AudioProvider>
+        <KungFuBackground />
+        <PandaEyes />
+        <ChineseMusicPlayer />
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <AuthProvider>
             <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/auth" element={<Auth />} />
-            <Route path="/topic/:topicId" element={<TopicDetail />} />
-            <Route path="/problem/:topicId/:problemId" element={<ProblemDetail />} />
-            <Route path="/leetcode" element={<LeetCodeProblems />} />
-            <Route path="/leetcode/:id" element={<LeetCodeProblemDetail />} />
-            <Route path="/leetcode/custom/:id" element={<CustomProblemDetail />} />
-            <Route path="/notes" element={<Notes />} />
-            <Route path="/notes/:id" element={<Notes />} />
-            <Route path="/roadmap" element={<Roadmap />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/auth" element={<Auth />} />
+              <Route path="/topic/:topicId" element={<TopicDetail />} />
+              <Route path="/problem/:topicId/:problemId" element={<ProblemDetail />} />
+              <Route path="/leetcode" element={<LeetCodeProblems />} />
+              <Route path="/leetcode/:id" element={<LeetCodeProblemDetail />} />
+              <Route path="/leetcode/custom/:id" element={<CustomProblemDetail />} />
+              <Route path="/notes" element={<Notes />} />
+              <Route path="/notes/:id" element={<Notes />} />
+              <Route path="/roadmap" element={<Roadmap />} />
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
             </Routes>
-          </AudioProvider>
-        </AuthProvider>
-      </BrowserRouter>
+          </AuthProvider>
+        </BrowserRouter>
+      </AudioProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );
