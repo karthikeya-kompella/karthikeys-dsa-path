@@ -107,6 +107,14 @@ export default {
           "50%": {
             transform: "translateY(-20px)"
           }
+        },
+        "shimmer": {
+          "0%": {
+            transform: "translateX(-100%)"
+          },
+          "100%": {
+            transform: "translateX(100%)"
+          }
         }
       },
       animation: {
@@ -115,6 +123,7 @@ export default {
         "fade-in": "fade-in 0.6s ease-out",
         "slide-in": "slide-in 0.5s ease-out",
         "float": "float 3s ease-in-out infinite",
+        "shimmer": "shimmer 2s infinite",
       },
       backgroundImage: {
         "gradient-hero": "var(--gradient-hero)",
