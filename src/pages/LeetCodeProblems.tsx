@@ -11,7 +11,7 @@ import { ExternalLink, Loader2, CheckCircle, Circle, Clock, Trash2 } from "lucid
 import { useToast } from "@/hooks/use-toast";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AddCustomProblemDialog } from "@/components/AddCustomProblemDialog";
-import { DSAAssistant } from "@/components/DSAAssistant";
+
 import { KungFuCelebration } from "@/components/KungFuCelebration";
 import poTraining from "@/assets/po-training.png";
 
@@ -404,8 +404,6 @@ const LeetCodeProblems = () => {
           </TabsContent>
         </Tabs>
       </div>
-      
-      <DSAAssistant />
     </div>
   );
 };

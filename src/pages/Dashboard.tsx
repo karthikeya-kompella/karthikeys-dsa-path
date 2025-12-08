@@ -6,7 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { AddTopicDialog } from "@/components/AddTopicDialog";
 import { SeedTopicsDialog } from "@/components/SeedTopicsDialog";
 import { TopicCard } from "@/components/TopicCard";
-import { DSAAssistant } from "@/components/DSAAssistant";
+
 import { AchievementsDisplay } from "@/components/AchievementsDisplay";
 import { useAchievements } from "@/hooks/useAchievements";
 import { Loader2, ExternalLink, Code2, BookOpen } from "lucide-react";
@@ -273,8 +273,6 @@ const Dashboard = () => {
           )}
         </div>
       </section>
-      
-      <DSAAssistant />
     </div>
   );
 };
