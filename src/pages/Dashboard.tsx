@@ -7,6 +7,8 @@ import { AddTopicDialog } from "@/components/AddTopicDialog";
 import { SeedTopicsDialog } from "@/components/SeedTopicsDialog";
 import { TopicCard } from "@/components/TopicCard";
 import { DSAAssistant } from "@/components/DSAAssistant";
+import { AchievementsDisplay } from "@/components/AchievementsDisplay";
+import { useAchievements } from "@/hooks/useAchievements";
 import { Loader2, ExternalLink, Code2, BookOpen } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -27,6 +29,7 @@ const Dashboard = () => {
   const navigate = useNavigate();
   const [topics, setTopics] = useState<Topic[]>([]);
   const [loading, setLoading] = useState(true);
+  const { checkAndUnlockAchievements } = useAchievements();
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -57,6 +60,7 @@ const Dashboard = () => {
   useEffect(() => {
     if (user) {
       fetchTopics();
+      checkAndUnlockAchievements();
     }
   }, [user]);
 
@@ -137,6 +141,13 @@ const Dashboard = () => {
               <div className="text-sm text-muted-foreground">Problems</div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Achievements Section */}
+      <section className="py-8 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <AchievementsDisplay />
         </div>
       </section>
 
