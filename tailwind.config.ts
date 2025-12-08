@@ -108,6 +108,14 @@ export default {
             transform: "translateY(-20px)"
           }
         },
+        "float-delayed": {
+          "0%, 100%": {
+            transform: "translateY(0px) rotate(0deg)"
+          },
+          "50%": {
+            transform: "translateY(-15px) rotate(5deg)"
+          }
+        },
         "shimmer": {
           "0%": {
             transform: "translateX(-100%)"
@@ -123,6 +131,7 @@ export default {
         "fade-in": "fade-in 0.6s ease-out",
         "slide-in": "slide-in 0.5s ease-out",
         "float": "float 3s ease-in-out infinite",
+        "float-delayed": "float-delayed 4s ease-in-out infinite 1s",
         "shimmer": "shimmer 2s infinite",
       },
       backgroundImage: {
