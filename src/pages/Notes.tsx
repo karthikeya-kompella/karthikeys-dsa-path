@@ -10,7 +10,7 @@ import { AddNoteDialog } from "@/components/AddNoteDialog";
 import { ArrowLeft, Trash2, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
-import { DSAAssistant } from "@/components/DSAAssistant";
+
 import { Search, Tag } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
@@ -288,8 +288,6 @@ const Notes = () => {
           )}
         </div>
       </div>
-      
-      <DSAAssistant />
     </div>
   );
 };

@@ -3,7 +3,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Navbar } from "@/components/Navbar";
-import { DSAAssistant } from "@/components/DSAAssistant";
+
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -356,8 +356,6 @@ const Roadmap = () => {
           </div>
         )}
       </div>
-
-      <DSAAssistant />
     </div>
   );
 };
