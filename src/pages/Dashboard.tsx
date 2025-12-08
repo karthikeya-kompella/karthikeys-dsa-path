@@ -8,6 +8,7 @@ import { SeedTopicsDialog } from "@/components/SeedTopicsDialog";
 import { TopicCard } from "@/components/TopicCard";
 
 import { AchievementsDisplay } from "@/components/AchievementsDisplay";
+import { ConsistencySection } from "@/components/ConsistencySection";
 import { useAchievements } from "@/hooks/useAchievements";
 import { Loader2, ExternalLink, Code2, BookOpen } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -143,6 +144,9 @@ const Dashboard = () => {
           </div>
         </div>
       </section>
+
+      {/* Consistency Section - Pomodoro & Daily Tasks */}
+      <ConsistencySection />
 
       {/* Achievements Section */}
       <section className="py-8 bg-muted/30">
