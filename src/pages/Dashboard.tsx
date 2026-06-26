@@ -146,6 +146,13 @@ const Dashboard = () => {
         </div>
       </section>
 
+      {/* LeetCode Profile Tracker */}
+      <section className="py-8">
+        <div className="container mx-auto px-4 max-w-2xl">
+          <LeetCodeProfile />
+        </div>
+      </section>
+
       {/* Consistency Section - Pomodoro & Daily Tasks */}
       <ConsistencySection />
 
