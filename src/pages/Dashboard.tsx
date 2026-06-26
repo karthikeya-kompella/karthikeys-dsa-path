@@ -9,6 +9,7 @@ import { TopicCard } from "@/components/TopicCard";
 
 import { AchievementsDisplay } from "@/components/AchievementsDisplay";
 import { ConsistencySection } from "@/components/ConsistencySection";
+import { LeetCodeProfile } from "@/components/LeetCodeProfile";
 import { useAchievements } from "@/hooks/useAchievements";
 import { Loader2, ExternalLink, Code2, BookOpen } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -142,6 +143,13 @@ const Dashboard = () => {
               <div className="text-sm text-muted-foreground">Problems</div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* LeetCode Profile Tracker */}
+      <section className="py-8">
+        <div className="container mx-auto px-4 max-w-2xl">
+          <LeetCodeProfile />
         </div>
       </section>
 
