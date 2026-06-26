@@ -26,8 +26,10 @@ const App = () => (
     <TooltipProvider>
       <AudioProvider>
         <KungFuBackground />
+        <div className="ambient-orbs" aria-hidden="true" />
         <PandaEyes />
         <ChineseMusicPlayer />
+
         <Toaster />
         <Sonner />
         <BrowserRouter>
