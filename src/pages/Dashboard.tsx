@@ -9,6 +9,7 @@ import { TopicCard } from "@/components/TopicCard";
 
 import { AchievementsDisplay } from "@/components/AchievementsDisplay";
 import { ConsistencySection } from "@/components/ConsistencySection";
+import { LeetCodeProfile } from "@/components/LeetCodeProfile";
 import { useAchievements } from "@/hooks/useAchievements";
 import { Loader2, ExternalLink, Code2, BookOpen } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
