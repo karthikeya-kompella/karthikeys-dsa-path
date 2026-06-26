@@ -17,22 +17,23 @@ export const Navbar = () => {
   const navigate = useNavigate();
 
   return (
-    <nav className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
-      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+    <nav className="sticky top-0 z-50 px-4 pt-4">
+      <div className="container mx-auto glass glass-sheen rounded-2xl px-6 py-3 flex items-center justify-between">
         <div
           onClick={() => navigate("/")}
-          className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity"
+          className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity relative z-10"
         >
-          <div className="p-2 rounded-lg bg-gradient-card border border-primary/30">
+          <div className="p-2 rounded-xl bg-gradient-to-tr from-primary/30 to-secondary/30 border border-primary/30 shadow-[0_0_20px_-5px_hsl(80_60%_45%_/_0.5)]">
             <Code2 className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h1 className="text-xl font-bold bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
+            <h1 className="text-xl font-bold bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent tracking-tight">
               🐼 DSA Dojo
             </h1>
-            <p className="text-xs text-muted-foreground">Master the Code, Warrior</p>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Master the Code, Warrior</p>
           </div>
         </div>
+
 
         <div className="flex items-center gap-4">
           {user && (
